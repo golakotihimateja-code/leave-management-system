@@ -23,4 +23,15 @@ public class LeaveService {
     public List<LeaveRequest> getAllLeaves() {
         return repository.findAll();
     }
+
+    public void updateStatus(Long id, String status) {
+
+        LeaveRequest leave =
+                repository.findById(id).orElseThrow();
+
+        leave.setStatus(status);
+
+        repository.save(leave);
+    }
+
 }

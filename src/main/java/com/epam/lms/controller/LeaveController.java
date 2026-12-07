@@ -37,4 +37,20 @@ public class LeaveController {
 
         return "redirect:/leave";
     }
+
+    @GetMapping("/approve/{id}")
+    public String approveLeave(@PathVariable Long id) {
+
+        leaveService.updateStatus(id, "APPROVED");
+
+        return "redirect:/leave";
+    }
+
+    @GetMapping("/reject/{id}")
+    public String rejectLeave(@PathVariable Long id) {
+
+        leaveService.updateStatus(id, "REJECTED");
+
+        return "redirect:/leave";
+    }
 }

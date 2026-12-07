@@ -46,13 +46,32 @@
         <th>Start</th>
         <th>End</th>
         <th>Status</th>
+        <th>Approve</th>
+        <th>Reject</th>
     </tr>
 
     <tr th:each="leave : ${leaves}">
+
         <td th:text="${leave.employeeName}"></td>
+
         <td th:text="${leave.startDate}"></td>
+
         <td th:text="${leave.endDate}"></td>
+
         <td th:text="${leave.status}"></td>
+
+        <td>
+            <a th:href="@{/approve/{id}(id=${leave.id})}">
+                Approve
+            </a>
+        </td>
+
+        <td>
+            <a th:href="@{/reject/{id}(id=${leave.id})}">
+                Reject
+            </a>
+        </td>
+
     </tr>
 
 </table>
