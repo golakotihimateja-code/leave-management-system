@@ -34,4 +34,12 @@ public class LeaveService {
         repository.save(leave);
     }
 
+    public List<LeaveRequest> searchByEmployeeName(
+            String employeeName) {
+
+        return repository
+                .findByEmployeeNameContainingIgnoreCase(
+                        employeeName);
+    }
+
 }

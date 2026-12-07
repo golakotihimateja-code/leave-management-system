@@ -53,4 +53,21 @@ public class LeaveController {
 
         return "redirect:/leave";
     }
+
+    @GetMapping("/search")
+    public String searchLeave(
+            @RequestParam String employeeName,
+            Model model) {
+
+        model.addAttribute(
+                "leaveRequest",
+                new LeaveRequest());
+
+        model.addAttribute(
+                "leaves",
+                leaveService.searchByEmployeeName(
+                        employeeName));
+
+        return "leave";
+    }
 }
