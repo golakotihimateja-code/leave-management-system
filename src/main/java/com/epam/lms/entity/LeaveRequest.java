@@ -17,6 +17,7 @@ public class LeaveRequest {
     private String endDate;
     private String reason;
     private String status;
+    private String leaveType;
 
     public Long getId() {
         return id;
@@ -61,4 +62,13 @@ public class LeaveRequest {
     public void setStatus(String status) {
         this.status = status;
     }
+
+    public String getLeaveType() {
+        return leaveType;
+    }
+
+    public void setLeaveType(String leaveType) {
+        this.leaveType = leaveType;
+    }
+
 }
