@@ -42,4 +42,20 @@ public class LeaveService {
                         employeeName);
     }
 
+    public long getTotalRequests() {
+        return repository.count();
+    }
+
+    public long getApprovedRequests() {
+        return repository.countByStatus("APPROVED");
+    }
+
+    public long getPendingRequests() {
+        return repository.countByStatus("PENDING");
+    }
+
+    public long getRejectedRequests() {
+        return repository.countByStatus("REJECTED");
+    }
+
 }

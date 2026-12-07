@@ -9,4 +9,5 @@ public interface LeaveRequestRepository
 
     List<LeaveRequest> findByEmployeeNameContainingIgnoreCase(
             String employeeName);
+    long countByStatus(String status);
 }

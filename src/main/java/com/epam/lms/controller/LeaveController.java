@@ -26,6 +26,22 @@ public class LeaveController {
                 "leaves",
                 leaveService.getAllLeaves());
 
+        model.addAttribute(
+                "totalCount",
+                leaveService.getTotalRequests());
+
+        model.addAttribute(
+                "approvedCount",
+                leaveService.getApprovedRequests());
+
+        model.addAttribute(
+                "pendingCount",
+                leaveService.getPendingRequests());
+
+        model.addAttribute(
+                "rejectedCount",
+                leaveService.getRejectedRequests());
+
         return "leave";
     }
 
@@ -67,6 +83,22 @@ public class LeaveController {
                 "leaves",
                 leaveService.searchByEmployeeName(
                         employeeName));
+
+        model.addAttribute(
+                "totalCount",
+                leaveService.getTotalRequests());
+
+        model.addAttribute(
+                "approvedCount",
+                leaveService.getApprovedRequests());
+
+        model.addAttribute(
+                "pendingCount",
+                leaveService.getPendingRequests());
+
+        model.addAttribute(
+                "rejectedCount",
+                leaveService.getRejectedRequests());
 
         return "leave";
     }

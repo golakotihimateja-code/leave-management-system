@@ -7,6 +7,32 @@
 
 <h1>Apply Leave</h1>
 
+<hr>
+
+<h2>Dashboard</h2>
+
+<p>
+    Total Requests:
+    <span th:text="${totalCount}"></span>
+</p>
+
+<p>
+    Pending Requests:
+    <span th:text="${pendingCount}"></span>
+</p>
+
+<p>
+    Approved Requests:
+    <span th:text="${approvedCount}"></span>
+</p>
+
+<p>
+    Rejected Requests:
+    <span th:text="${rejectedCount}"></span>
+</p>
+
+<hr>
+
 <form action="/apply" method="post">
 
     Name:
