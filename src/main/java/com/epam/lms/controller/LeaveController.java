@@ -1,0 +1,40 @@
+package com.epam.lms.controller;
+
+import com.epam.lms.entity.LeaveRequest;
+import com.epam.lms.service.LeaveService;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+
+@Controller
+public class LeaveController {
+
+    private final LeaveService leaveService;
+
+    public LeaveController(LeaveService leaveService) {
+        this.leaveService = leaveService;
+    }
+
+    @GetMapping("/leave")
+    public String leavePage(Model model) {
+
+        model.addAttribute(
+                "leaveRequest",
+                new LeaveRequest());
+
+        model.addAttribute(
+                "leaves",
+                leaveService.getAllLeaves());
+
+        return "leave";
+    }
+
+    @PostMapping("/apply")
+    public String applyLeave(
+            @ModelAttribute LeaveRequest leaveRequest) {
+
+        leaveService.save(leaveRequest);
+
+        return "redirect:/leave";
+    }
+}
